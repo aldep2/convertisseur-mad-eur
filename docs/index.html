@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur MAD ⇄ EUR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Convertisseur MAD ⇄ EUR</h1>
+
+  <div>
+    <label for="taux">Taux MAD → EUR :</label>
+    <input id="taux" type="number" step="0.0001" value="0.092" onchange="updateTaux()">
+  </div>
+
+  <div>
+    <label for="mad">Dirham (MAD) :</label>
+    <input id="mad" type="number" oninput="madToEur()">
+  </div>
+
+  <div>
+    <label for="eur">Euro (EUR) :</label>
+    <input id="eur" type="number" oninput="eurToMad()">
+  </div>
+
+  <p id="tauxInfo">Taux utilisé : 1 MAD ≈ 0.092 EUR</p>
+
+  <script>
+    // Récupérer le taux depuis le champ
+    let taux = parseFloat(document.getElementById("taux").value);
+
+    function updateTaux() {
+      taux = parseFloat(document.getElementById("taux").value) || 0;
+      document.getElementById("tauxInfo").innerText = `Taux utilisé : 1 MAD ≈ ${taux.toFixed(4)} EUR`;
+      // recalculer si des valeurs sont déjà remplies
+      madToEur();
+      eurToMad();
+    }
+
+    function madToEur() {
+      let mad = parseFloat(document.getElementById("mad").value) || 0;
+      document.getElementById("eur").value = (mad * taux).toFixed(2);
+    }
+
+    function eurToMad() {
+      let eur = parseFloat(document.getElementById("eur").value) || 0;
+      document.getElementById("mad").value = (eur / taux).toFixed(2);
+    }
+  </script>
+</body>
+</html>
